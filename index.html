@@ -1,26 +1,304 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=\, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución del Diseño Web</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tu CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-    <div class="container mt-5">
-        <h1 class="text-center">Bienvenido a mi proyecto</h1>
-        <p class="lead text-center">Este es un ejemplo usando Bootstrap.</p>
-        <button class="btn btn-primary">Haz clic aquí</button>
+    <!-- NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="index.html">
+                <i class="fas fa-code me-2"></i>Evolución Web
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/paginas-antiguas.html">
+                            <i class="fas fa-clock-rotate-left me-1"></i>Páginas Antiguas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/paginas-modernas.html">
+                            <i class="fas fa-rocket me-1"></i>Páginas Modernas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/acerca.html">
+                            <i class="fas fa-info-circle me-1"></i>Acerca de
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/disena.html">
+                            <i class="fas fa-palette me-1"></i>Diseña tu Web
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <div class="bg-gradient-primary text-white py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container text-center py-5">
+            <h1 class="display-3 fw-bold mb-4">Evolución del Diseño Web</h1>
+            <p class="lead fs-4 mb-4">De lo Rústico a lo Espectacular</p>
+            <a href="#contenido" class="btn btn-light btn-lg px-5 rounded-pill">
+                Explorar <i class="fas fa-arrow-down ms-2"></i>
+            </a>
+        </div>
     </div>
 
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.3/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    <script src="script.js"></script>
+    <!-- ¿QUÉ ES UNA PÁGINA WEB? -->
+    <section id="contenido" class="py-5 bg-light">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5 text-center">
+                            <i class="fas fa-globe fa-4x text-primary mb-4"></i>
+                            <h2 class="fw-bold mb-4">¿Qué es una Página Web?</h2>
+                            <p class="lead">
+                                Una página web es un documento digital accesible a través de Internet que contiene información en forma de texto, imágenes, videos y elementos interactivos. Es como una ventana virtual que nos conecta con el mundo, permitiéndonos acceder a conocimiento, servicios y experiencias desde cualquier dispositivo conectado.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ¿PARA QUÉ SIRVEN? -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">¿Para qué sirven las Páginas Web?</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-info-circle fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Informar</h5>
+                            <p class="text-muted">Compartir noticias, conocimiento y contenido educativo</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-shopping-cart fa-3x text-success"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Vender</h5>
+                            <p class="text-muted">Crear tiendas online y comercializar productos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="bg-danger bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-gamepad fa-3x text-danger"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Entretener</h5>
+                            <p class="text-muted">Ofrecer contenido multimedia y juegos</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body p-4">
+                            <div class="bg-warning bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                <i class="fas fa-users fa-3x text-warning"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Conectar</h5>
+                            <p class="text-muted">Unir personas y comunidades globalmente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ANTES VS AHORA -->
+    <section class="py-5 bg-dark text-white">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Páginas Web: Entonces y Ahora</h2>
+            <div class="row g-4">
+                <!-- 1990s -->
+                <div class="col-lg-6">
+                    <div class="card bg-secondary text-white h-100 border-0">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <i class="fas fa-clock-rotate-left fa-3x text-warning me-3"></i>
+                                <h3 class="fw-bold mb-0">Años 1990</h3>
+                            </div>
+                            <ul class="list-unstyled fs-5">
+                                <li class="mb-3">✓ Solo texto plano con HTML básico</li>
+                                <li class="mb-3">✓ Colores limitados (16 colores)</li>
+                                <li class="mb-3">✓ Imágenes GIF de baja calidad</li>
+                                <li class="mb-3">✓ Sin diseño responsive</li>
+                                <li class="mb-3">✓ Tablas para maquetar</li>
+                                <li class="mb-3">✓ Carga muy lenta</li>
+                                <li class="mb-3">✓ GIFs animados y contadores</li>
+                            </ul>
+                            <a href="pages/paginas-antiguas.html" class="btn btn-warning btn-lg mt-3">
+                                Ver Ejemplos Antiguos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actualidad -->
+                <div class="col-lg-6">
+                    <div class="card bg-primary text-white h-100 border-0">
+                        <div class="card-body p-4">
+                            <div class="d-flex align-items-center mb-4">
+                                <i class="fas fa-rocket fa-3x text-warning me-3"></i>
+                                <h3 class="fw-bold mb-0">Actualidad</h3>
+                            </div>
+                            <ul class="list-unstyled fs-5">
+                                <li class="mb-3">✓ Diseño responsive y adaptable</li>
+                                <li class="mb-3">✓ Animaciones y efectos suaves</li>
+                                <li class="mb-3">✓ Imágenes HD y videos</li>
+                                <li class="mb-3">✓ Interactividad avanzada</li>
+                                <li class="mb-3">✓ Frameworks modernos</li>
+                                <li class="mb-3">✓ Carga ultrarrápida</li>
+                                <li class="mb-3">✓ UX/UI profesional</li>
+                            </ul>
+                            <a href="pages/paginas-modernas.html" class="btn btn-warning btn-lg mt-3">
+                                Ver Ejemplos Modernos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CAMBIOS IMPORTANTES -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">Cambios Importantes en el Diseño</h2>
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold text-primary mb-3">
+                                <i class="fas fa-code me-2"></i>1. De HTML Simple a Frameworks
+                            </h4>
+                            <p class="mb-0">Pasamos de escribir HTML básico a utilizar frameworks como Bootstrap, Tailwind y React que permiten crear interfaces sofisticadas rápidamente.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold text-success mb-3">
+                                <i class="fas fa-mobile-alt me-2"></i>2. Mobile First
+                            </h4>
+                            <p class="mb-0">El diseño web ahora prioriza dispositivos móviles, adaptándose perfectamente a cualquier tamaño de pantalla con diseño responsive.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold text-warning mb-3">
+                                <i class="fas fa-user-friends me-2"></i>3. Experiencia de Usuario (UX)
+                            </h4>
+                            <p class="mb-0">El foco cambió de "¿cómo se ve?" a "¿cómo se siente?". La usabilidad y accesibilidad son ahora prioridades.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="card border-0 shadow h-100">
+                        <div class="card-body p-4">
+                            <h4 class="fw-bold text-danger mb-3">
+                                <i class="fas fa-bolt me-2"></i>4. Velocidad y Rendimiento
+                            </h4>
+                            <p class="mb-0">Las páginas modernas cargan en milisegundos gracias a optimización, CDNs y compresión de recursos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCLUSIONES -->
+    <section class="py-5 bg-gradient" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-lg">
+                        <div class="card-body p-5">
+                            <h2 class="text-center fw-bold mb-4">
+                                <i class="fas fa-lightbulb text-warning me-2"></i>Conclusiones
+                            </h2>
+                            <p class="lead mb-4">
+                                El diseño web ha experimentado una transformación radical en las últimas tres décadas. Lo que comenzó como páginas simples de texto ha evolucionado hacia experiencias digitales complejas, interactivas y visualmente impresionantes.
+                            </p>
+                            <p class="mb-4">
+                                Esta evolución no solo ha sido tecnológica, sino también filosófica: hemos pasado de crear "páginas" a diseñar "experiencias". El usuario ha tomado el centro del escenario, y cada decisión de diseño ahora se evalúa por su impacto en la usabilidad, accesibilidad y satisfacción del visitante.
+                            </p>
+                            <p class="mb-4">
+                                Tecnologías como HTML5, CSS3, JavaScript moderno, y frameworks como Bootstrap han democratizado el diseño web, permitiendo que más personas puedan crear sitios profesionales.
+                            </p>
+                            <div class="alert alert-light border-0">
+                                <p class="mb-0 fst-italic text-center">
+                                    <i class="fas fa-quote-left me-2"></i>
+                                    "El buen diseño es obvio. El gran diseño es transparente." - Joe Sparano
+                                    <i class="fas fa-quote-right ms-2"></i>
+                                </p>
+                            </div>
+                            <p class="mb-0">
+                                Mirando hacia el futuro, el diseño web continuará evolucionando con inteligencia artificial, realidad aumentada, y tecnologías que apenas podemos imaginar. Lo que permanecerá constante es la necesidad de crear experiencias que sirvan genuinamente a las personas que las usan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LLAMADA A LA ACCIÓN -->
+    <section class="py-5 bg-dark text-white text-center">
+        <div class="container">
+            <h3 class="fw-bold mb-4">¿Listo para crear tu propia página web?</h3>
+            <a href="pages/disena.html" class="btn btn-primary btn-lg px-5 rounded-pill">
+                <i class="fas fa-palette me-2"></i>Diseña tu Web Ahora
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4 border-top border-secondary">
+        <div class="container text-center">
+            <p class="mb-0">&copy; 2024 Evolución del Diseño Web. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
 
 </html>
