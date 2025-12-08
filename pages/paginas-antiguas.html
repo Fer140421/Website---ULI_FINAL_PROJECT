@@ -7,14 +7,17 @@
     <title>Páginas Web de los 90s</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
-    <!-- NAVEGACIÓN -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+    <!-- NAVEGACIÓN MEJORADA -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold fs-4" href="../index.html">
+            <a class="navbar-brand fw-bold" href="../index.html">
                 <i class="fas fa-code me-2"></i>Evolución Web
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -24,27 +27,27 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link" href="../index.html">
-                            <i class="fas fa-home me-1"></i>Inicio
+                            <i class="fas fa-home me-1"></i>Home
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="paginas-antiguas.html">
-                            <i class="fas fa-clock-rotate-left me-1"></i>Páginas Antiguas
+                            <i class="fas fa-clock-rotate-left me-1"></i>Old Pages
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="paginas-modernas.html">
-                            <i class="fas fa-rocket me-1"></i>Páginas Modernas
+                            <i class="fas fa-rocket me-1"></i>Modern Pages
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="acerca.html">
-                            <i class="fas fa-info-circle me-1"></i>Acerca de
+                            <i class="fas fa-info-circle me-1"></i>About Us
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="disena.html">
-                            <i class="fas fa-palette me-1"></i>Diseña tu Web
+                            <i class="fas fa-palette me-1"></i>Design Your Web
                         </a>
                     </li>
                 </ul>
@@ -52,45 +55,59 @@
         </div>
     </nav>
 
-    <!-- HERO -->
-    <div class="bg-secondary text-white py-5">
-        <div class="container text-center py-5">
-            <i class="fas fa-clock-rotate-left fa-4x mb-3"></i>
-            <h1 class="display-4 fw-bold">Páginas Web de los 90s</h1>
-            <p class="lead">Un viaje nostálgico a los orígenes del diseño web</p>
+    <!-- HERO MEJORADO -->
+    <section class="hero-section" style="background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10 text-center hero-content">
+                    <h1 class="hero-title mb-4 fade-in" style="animation-delay: 0.2s;">
+                        Páginas Web de los 90s
+                    </h1>
+                    <p class="hero-subtitle fade-in" style="animation-delay: 0.4s;">
+                        Un viaje nostálgico a los orígenes del diseño web
+                    </p>
+                    <p class="lead mb-5 fade-in"
+                        style="animation-delay: 0.6s; color: #a8b2d1; max-width: 800px; margin: 0 auto 3rem;">
+                        Revive la era de Netscape, los GIFs animados y las páginas construidas con tablas
+                    </p>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
     <!-- SIMULACIÓN RETRO -->
     <section class="py-5">
         <div class="container">
-            <h2 class="text-center mb-4 fw-bold">Así lucían las páginas en 1995</h2>
-            
+            <h2 class="text-center section-title mb-5">Así lucían las páginas en 1995</h2>
+
             <div class="retro-section">
                 <center>
-                    <h1><font color="red">★ BIENVENIDOS A MI PÁGINA WEB ★</font></h1>
+                    <h1>
+                        <font color="red">★ BIENVENIDOS A MI PÁGINA WEB ★</font>
+                    </h1>
                     <p class="blink">🚧 SITIO EN CONSTRUCCIÓN 🚧</p>
                     <hr>
-                    
+
                     <marquee behavior="scroll" direction="left">
                         ¡Esta página fue creada con Microsoft FrontPage! Visita pronto para ver las novedades
                     </marquee>
-                    
+
                     <hr>
-                    
+
                     <table border="2" cellpadding="15" bgcolor="#ffffff" align="center">
                         <tr>
                             <td>
                                 <h2><u>Sobre Mí</u></h2>
                                 <p><b>Nombre:</b> Webmaster Pro</p>
-                                <p><b>Email:</b> <a href="mailto:webmaster@geocities.com">webmaster@geocities.com</a></p>
+                                <p><b>Email:</b> <a href="mailto:webmaster@geocities.com">webmaster@geocities.com</a>
+                                </p>
                                 <p><b>Hobbies:</b> HTML, GIFs animados, Netscape Navigator</p>
                             </td>
                         </tr>
                     </table>
-                    
+
                     <hr>
-                    
+
                     <h3>🔗 MIS LINKS FAVORITOS 🔗</h3>
                     <ul align="left" style="display: inline-block; text-align: left;">
                         <li><a href="#">Yahoo!</a></li>
@@ -98,74 +115,91 @@
                         <li><a href="#">Netscape</a></li>
                         <li><a href="#">Angelfire</a></li>
                     </ul>
-                    
+
                     <hr>
-                    
-                    <div style="background: #000; color: #0f0; font-family: 'Courier New'; padding: 10px; display: inline-block; border: 2px solid #0f0;">
+
+                    <div
+                        style="background: #000; color: #0f0; font-family: 'Courier New'; padding: 10px; display: inline-block; border: 2px solid #0f0;">
                         VISITAS: 000042
                     </div>
-                    
+
                     <p style="margin-top: 20px;"><small>Última actualización: 15 de Marzo de 1999</small></p>
                 </center>
             </div>
         </div>
     </section>
 
-    <!-- CARACTERÍSTICAS -->
+    <!-- CARACTERÍSTICAS MEJORADAS -->
     <section class="py-5 bg-light">
         <div class="container">
-            <h2 class="text-center fw-bold mb-5">Características de las Páginas de los 90s</h2>
+            <h2 class="text-center section-title mb-5">Características de las Páginas de los 90s</h2>
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-table fa-3x text-danger mb-3"></i>
-                            <h5 class="fw-bold">Tablas para Layout</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper"
+                                style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);">
+                                <i class="fas fa-table"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Tablas para Layout</h5>
                             <p class="text-muted">Se usaban tablas HTML para estructurar todo el diseño</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-image fa-3x text-success mb-3"></i>
-                            <h5 class="fw-bold">GIFs Animados</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper"
+                                style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">GIFs Animados</h5>
                             <p class="text-muted">GIFs animados de "construcción" y estrellas parpadeantes</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-text-width fa-3x text-warning mb-3"></i>
-                            <h5 class="fw-bold">Texto Marquee</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper"
+                                style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                                <i class="fas fa-text-width"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Texto Marquee</h5>
                             <p class="text-muted">La etiqueta marquee hacía que el texto se desplazara</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-palette fa-3x text-info mb-3"></i>
-                            <h5 class="fw-bold">Colores Básicos</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper" style="background: var(--gradient-accent);">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Colores Básicos</h5>
                             <p class="text-muted">Solo 16 colores básicos disponibles</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-hourglass fa-3x text-primary mb-3"></i>
-                            <h5 class="fw-bold">Carga Lenta</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper" style="background: var(--gradient-primary);">
+                                <i class="fas fa-hourglass"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Carga Lenta</h5>
                             <p class="text-muted">Las imágenes tardaban minutos en cargar con dial-up</p>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow">
-                        <div class="card-body text-center p-4">
-                            <i class="fas fa-calculator fa-3x text-secondary mb-3"></i>
-                            <h5 class="fw-bold">Contadores</h5>
+                    <div class="card card-modern h-100 text-center">
+                        <div class="card-body p-4">
+                            <div class="icon-wrapper"
+                                style="background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h5 class="fw-bold mb-3">Contadores</h5>
                             <p class="text-muted">Contadores que mostraban el número de visitas</p>
                         </div>
                     </div>
@@ -174,26 +208,59 @@
         </div>
     </section>
 
-    <!-- DATO CURIOSO -->
+    <!-- DATO CURIOSO MEJORADO -->
     <section class="py-5">
         <div class="container">
-            <div class="alert alert-info shadow">
-                <h4 class="fw-bold"><i class="fas fa-info-circle me-2"></i>¿Sabías que...?</h4>
-                <ul class="mb-0">
-                    <li>El primer sitio web fue creado en 1991 por Tim Berners-Lee</li>
-                    <li>Netscape Navigator dominaba el mercado con más del 80%</li>
-                    <li>Los sitios web pesaban menos de 100KB en total</li>
-                    <li>No existía Google, se usaba Yahoo! y AltaVista</li>
-                    <li>Las páginas eran puramente informativas, sin interactividad</li>
-                </ul>
+            <div class="card-modern">
+                <div class="card-body p-4">
+                    <h4 class="fw-bold text-primary mb-3">
+                        <i class="fas fa-info-circle me-2"></i>¿Sabías que...?
+                    </h4>
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <ul class="mb-3 mb-lg-0" style="list-style-type: none; padding-left: 0;">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    El primer sitio web fue creado en 1991 por Tim Berners-Lee
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Netscape Navigator dominaba el mercado con más del 80%
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Los sitios web pesaban menos de 100KB en total
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-6">
+                            <ul style="list-style-type: none; padding-left: 0;">
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    No existía Google, se usaba Yahoo! y AltaVista
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    Las páginas eran puramente informativas, sin interactividad
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-check-circle text-success me-2"></i>
+                                    La velocidad de conexión promedio era de 28.8 Kbps
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="bg-dark text-white py-4">
+    <!-- FOOTER MEJORADO -->
+    <footer class="footer">
         <div class="container text-center">
-            <p class="mb-0">&copy; 2024 Evolución del Diseño Web</p>
+            <p class="mb-2 text-light" style="opacity: 0.8;">
+                &copy; 2025 All rights reserved.
+            </p>
         </div>
     </footer>
 
