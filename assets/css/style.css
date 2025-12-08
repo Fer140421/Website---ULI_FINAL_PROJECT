@@ -7,11 +7,28 @@
     --light-color: #f8f9fa;
     --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
     --gradient-accent: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --dark-bg: #0f172a;
+    --light-bg: #f8fafc;
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    --card-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --border-radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
+    color: #333;
+    background-color: var(--light-bg);
+    overflow-x: hidden;
 }
 
 /* Smooth scroll */
@@ -19,12 +36,13 @@ html {
     scroll-behavior: smooth;
 }
 
-/* NAVBAR MEJORADA */
+/* NAVBAR MEJORADA - COMBINADA */
 .navbar {
     transition: all 0.3s ease;
     background-color: rgba(26, 26, 46, 0.95) !important;
     backdrop-filter: blur(10px);
     padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .navbar-brand {
@@ -43,17 +61,41 @@ html {
     border-radius: 50px;
     transition: all 0.3s ease;
     font-weight: 500;
+    position: relative;
 }
 
 .nav-link:hover {
-    background: var(--gradient-primary);
+    background: rgba(67, 97, 238, 0.1);
     color: white !important;
     transform: translateY(-2px);
+}
+
+/* Línea animada al hover */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: var(--gradient-accent);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.nav-link:hover::after {
+    width: 70%;
 }
 
 .nav-link.active {
     background: var(--gradient-primary);
     color: white !important;
+}
+
+.nav-link.active::after {
+    width: 70%;
+    background: none;
 }
 
 /* HERO SECTION MEJORADA */
@@ -135,6 +177,27 @@ html {
     color: white;
 }
 
+/* HERO ICON - Para páginas modernas */
+.hero-icon {
+    font-size: 5rem;
+    margin-bottom: 1.5rem;
+    background: rgba(255, 255, 255, 0.15);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: floatIcon 6s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
 /* ELEMENTOS FLOTANTES */
 .floating-elements {
     position: absolute;
@@ -211,6 +274,54 @@ html {
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
 }
 
+/* FEATURE CARDS - Para páginas modernas */
+.feature-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--card-shadow);
+    transition: all 0.4s ease;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--primary-gradient);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.feature-card:nth-child(2) .icon-wrapper {
+    background: var(--secondary-gradient);
+}
+
+.feature-card:nth-child(3) .icon-wrapper {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.feature-card:nth-child(4) .icon-wrapper {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.feature-card:nth-child(5) .icon-wrapper {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.feature-card:nth-child(6) .icon-wrapper {
+    background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+}
+
 .icon-wrapper {
     width: 100px;
     height: 100px;
@@ -222,6 +333,118 @@ html {
     background: var(--gradient-primary);
     color: white;
     font-size: 2.5rem;
+}
+
+.icon-wrapper-sm {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    margin: 0 auto;
+}
+
+/* PROGRESS BARS */
+.progress {
+    height: 8px;
+    border-radius: 10px;
+    margin-top: 1rem;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* TECH CARDS */
+.tech-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    height: 100%;
+    box-shadow: var(--card-shadow);
+    transition: all 0.3s ease;
+    border-left: 5px solid;
+}
+
+.tech-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--card-hover-shadow);
+}
+
+.tech-card:nth-child(1) {
+    border-left-color: #e34f26;
+}
+
+.tech-card:nth-child(2) {
+    border-left-color: #f7df1e;
+}
+
+.tech-card:nth-child(3) {
+    border-left-color: #7952b3;
+}
+
+.tech-card:nth-child(4) {
+    border-left-color: #61dafb;
+}
+
+.tech-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.tech-list li:last-child {
+    border-bottom: none;
+}
+
+/* DESIGN EXAMPLES */
+.design-example {
+    height: 100%;
+    border-radius: var(--border-radius);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    min-height: 220px;
+}
+
+.design-example:hover {
+    transform: scale(1.03);
+}
+
+.design-example::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+.design-example > * {
+    position: relative;
+    z-index: 2;
+}
+
+.design-example-1 {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.design-example-2 {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    box-shadow: 0 20px 60px rgba(245, 87, 108, 0.3);
+}
+
+.design-example-3 {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
 }
 
 /* TIMELINE SECTION */
@@ -358,6 +581,53 @@ html {
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.footer-logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.social-icons {
+    display: flex;
+    gap: 1rem;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.social-icon:hover {
+    background: var(--primary-gradient);
+    transform: translateY(-3px) scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
 /* ANIMACIONES DE FADE IN */
 .fade-in {
     opacity: 0;
@@ -390,6 +660,18 @@ html {
     
     .navbar-brand {
         font-size: 1.5rem !important;
+    }
+
+    .feature-card,
+    .tech-card,
+    .design-example {
+        margin-bottom: 1.5rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 1.5rem;
+        text-align: center;
     }
 }
 
@@ -452,22 +734,6 @@ html {
     display: flex;
     justify-content: center;
     gap: 15px;
-}
-
-.social-icon {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-decoration: none;
-    transition: transform 0.3s ease;
-}
-
-.social-icon:hover {
-    transform: scale(1.1);
 }
 
 .card-header-bg {

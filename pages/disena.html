@@ -1,34 +1,18 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diseña tu Web | Evolución</title>
+    <title>Design Your Web | Evolution</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <style>
-        /* TUS ESTILOS ORIGINALES */
-        :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --dark-bg: #0f172a;
-            --light-bg: #f8fafc;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            --border-radius: 16px;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; color: #333; background-color: var(--light-bg); line-height: 1.6; overflow-x: hidden; }
-
-        /* Navbar */
-        .navbar { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 0.75rem 0; }
-        .navbar-brand { font-weight: 700; font-size: 1.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav-link { font-weight: 500; padding: 0.5rem 1rem !important; border-radius: 8px; color: rgba(255,255,255,0.7) !important; transition: all 0.3s; }
-        .nav-link:hover, .nav-link.active { color: white !important; background: rgba(255,255,255,0.1); }
-
-        /* Estilos específicos para el Diseñador */
+        /* Specific styles for the designer page */
         .preview-container {
             background-color: #e2e8f0;
             padding: 20px;
@@ -39,7 +23,7 @@
             justify-content: center;
         }
 
-        /* Simulación de navegador dentro de la preview */
+        /* Browser simulation inside preview */
         .browser-mockup {
             width: 100%;
             height: 100%;
@@ -47,7 +31,7 @@
             background: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
             display: flex;
             flex-direction: column;
         }
@@ -60,10 +44,24 @@
             border-bottom: 1px solid #cbd5e1;
         }
 
-        .browser-dot { width: 10px; height: 10px; border-radius: 50%; background: #cbd5e1; }
-        .browser-dot.red { background: #ef4444; }
-        .browser-dot.yellow { background: #f59e0b; }
-        .browser-dot.green { background: #10b981; }
+        .browser-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+        }
+
+        .browser-dot.red {
+            background: #ef4444;
+        }
+
+        .browser-dot.yellow {
+            background: #f59e0b;
+        }
+
+        .browser-dot.green {
+            background: #10b981;
+        }
 
         .preview-content {
             flex-grow: 1;
@@ -71,106 +69,165 @@
             flex-direction: column;
         }
 
-        /* Opciones de color */
+        /* Color options */
         .color-option {
-            width: 35px; height: 35px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: transform 0.2s;
         }
-        .color-option:hover { transform: scale(1.1); }
-        .color-option.active { border-color: #333; transform: scale(1.1); }
-        .style-btn.active { background-color: #333; color: white; border-color: #333; }
 
+        .color-option:hover {
+            transform: scale(1.1);
+        }
+
+        .color-option.active {
+            border-color: #333;
+            transform: scale(1.1);
+        }
+
+        .style-btn.active {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
     </style>
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+    <!-- NAVIGATION WITH COMBINED STYLE -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html"><i class="fas fa-code me-2"></i>Evolución Web</a>
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-code me-2"></i>Web Evolution
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="../index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="paginas-antiguas.html">Páginas Antiguas</a></li>
-                    <li class="nav-item"><a class="nav-link" href="paginas-modernas.html">Páginas Modernas</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="disena.html">Diseña tu Web</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="paginas-antiguas.html">
+                            <i class="fas fa-clock-rotate-left me-1"></i>Old Pages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="paginas-modernas.html">
+                            <i class="fas fa-rocket me-1"></i>Modern Pages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="comparaciones.html">
+                            <i class="fas fa-balance-scale me-1"></i>Comparisons
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="acerca.html">
+                            <i class="fas fa-info-circle me-1"></i>About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="disena.html">
+                            <i class="fas fa-palette me-1"></i>Design Your Web
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div class="text-white py-5 mt-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <!-- HERO SECTION -->
+    <section class="hero-section">
         <div class="container text-center py-5">
             <i class="fas fa-layer-group fa-4x mb-3"></i>
-            <h1 class="display-4 fw-bold">Constructor de Sitios</h1>
-            <p class="lead">Crea tu estructura: Header, Contenido y Footer.</p>
+            <h1 class="hero-title">Site Builder</h1>
+            <p class="hero-subtitle">Create your structure: Header, Content and Footer.</p>
         </div>
-    </div>
+    </section>
 
+    <!-- BUILDER SECTION -->
     <section class="py-5">
         <div class="container">
             <div class="row g-4">
-                
+
+                <!-- CONTROLS PANEL -->
                 <div class="col-lg-4">
                     <div class="card shadow-lg border-0 h-100">
                         <div class="card-body p-4">
-                            <h4 class="fw-bold mb-4"><i class="fas fa-sliders-h me-2"></i>Configuración</h4>
-                            
+                            <h4 class="fw-bold mb-4"><i class="fas fa-sliders-h me-2"></i>Settings</h4>
+
                             <div class="mb-4">
-                                <h6 class="text-muted text-uppercase fw-bold" style="font-size: 0.8rem;">Contenido</h6>
+                                <h6 class="text-muted text-uppercase fw-bold" style="font-size: 0.8rem;">Content
+                                </h6>
                                 <div class="mb-2">
-                                    <label class="form-label small">Nombre del Sitio (Header)</label>
-                                    <input type="text" class="form-control" id="headerText" value="Mi Marca">
+                                    <label class="form-label small">Site Name (Header)</label>
+                                    <input type="text" class="form-control" id="headerText" value="My Brand">
                                 </div>
                                 <div class="mb-2">
-                                    <label class="form-label small">Título Principal</label>
-                                    <input type="text" class="form-control" id="pageTitle" value="Bienvenidos">
+                                    <label class="form-label small">Main Title</label>
+                                    <input type="text" class="form-control" id="pageTitle" value="Welcome">
                                 </div>
                                 <div class="mb-2">
-                                    <label class="form-label small">Descripción</label>
-                                    <textarea class="form-control" id="pageText" rows="2">Crea experiencias digitales únicas con nuestro editor.</textarea>
+                                    <label class="form-label small">Description</label>
+                                    <textarea class="form-control" id="pageText"
+                                        rows="2">Create unique digital experiences with our editor.</textarea>
                                 </div>
                                 <div class="mb-2">
-                                    <label class="form-label small">Texto del Botón</label>
-                                    <input type="text" class="form-control" id="buttonText" value="Empezar">
+                                    <label class="form-label small">Button Text</label>
+                                    <input type="text" class="form-control" id="buttonText" value="Start">
                                 </div>
                             </div>
 
                             <hr>
 
                             <div class="mb-4">
-                                <h6 class="text-muted text-uppercase fw-bold" style="font-size: 0.8rem;">Estilo Visual</h6>
-                                <label class="form-label small d-block">Tema</label>
+                                <h6 class="text-muted text-uppercase fw-bold" style="font-size: 0.8rem;">Visual
+                                    Style</h6>
+                                <label class="form-label small d-block">Theme</label>
                                 <div class="btn-group w-100 mb-3" role="group">
-                                    <button class="btn btn-outline-dark style-btn active" data-style="modern">Moderno</button>
-                                    <button class="btn btn-outline-dark style-btn" data-style="90s">Retro 90s</button>
+                                    <button class="btn btn-outline-dark style-btn active"
+                                        data-style="modern">Modern</button>
+                                    <button class="btn btn-outline-dark style-btn" data-style="90s">Retro
+                                        90s</button>
                                     <button class="btn btn-outline-dark style-btn" data-style="minimal">Minimal</button>
                                 </div>
 
-                                <label class="form-label small d-block">Color Principal</label>
+                                <label class="form-label small d-block">Main Color</label>
                                 <div class="d-flex gap-2 flex-wrap justify-content-center">
-                                    <div class="color-option active" data-color="#6366f1" style="background: #6366f1;"></div>
-                                    <div class="color-option" data-color="#ef4444" style="background: #ef4444;"></div>
-                                    <div class="color-option" data-color="#10b981" style="background: #10b981;"></div>
-                                    <div class="color-option" data-color="#f59e0b" style="background: #f59e0b;"></div>
-                                    <div class="color-option" data-color="#ec4899" style="background: #ec4899;"></div>
+                                    <div class="color-option active" data-color="#6366f1" style="background: #6366f1;">
+                                    </div>
+                                    <div class="color-option" data-color="#ef4444" style="background: #ef4444;">
+                                    </div>
+                                    <div class="color-option" data-color="#10b981" style="background: #10b981;">
+                                    </div>
+                                    <div class="color-option" data-color="#f59e0b" style="background: #f59e0b;">
+                                    </div>
+                                    <div class="color-option" data-color="#ec4899" style="background: #ec4899;">
+                                    </div>
                                 </div>
                             </div>
 
-                            <button class="btn btn-primary w-100 py-2 fw-bold" onclick="updatePreview()" style="background: var(--primary-gradient); border:none;">
-                                <i class="fas fa-magic me-2"></i>Generar Vista Previa
+                            <button class="btn btn-primary w-100 py-2 fw-bold" onclick="updatePreview()"
+                                style="background: var(--gradient-primary); border:none;">
+                                <i class="fas fa-magic me-2"></i>Generate Preview
                             </button>
                         </div>
                     </div>
                 </div>
 
+                <!-- PREVIEW PANEL -->
                 <div class="col-lg-8">
                     <div class="card shadow-lg border-0 h-100">
                         <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
                             <span><i class="fas fa-laptop me-2"></i>Live Preview</span>
-                            <span class="badge bg-light text-dark" id="currentStyleLabel">Estilo: Moderno</span>
+                            <span class="badge bg-light text-dark" id="currentStyleLabel">Style: Modern</span>
                         </div>
                         <div class="preview-container">
                             <div class="browser-mockup">
@@ -180,7 +237,7 @@
                                     <div class="browser-dot green"></div>
                                 </div>
                                 <div id="previewArea" class="preview-content">
-                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -190,39 +247,43 @@
         </div>
     </section>
 
-    <footer class="bg-dark text-white py-4 mt-5">
+    <!-- FOOTER -->
+    <footer class="footer">
         <div class="container text-center">
-            <p class="mb-0">&copy; 2024 Evolución del Diseño Web</p>
+            <p class="mb-2 text-light" style="opacity: 0.8;">
+                &copy; 2025 All rights reserved.
+            </p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/main.js"></script>
     <script>
-        // Variables globales
+        // Global variables
         let currentStyle = 'modern';
         let currentColor = '#6366f1';
 
-        document.addEventListener('DOMContentLoaded', function() {
-            updatePreview(); // Cargar al inicio
+        document.addEventListener('DOMContentLoaded', function () {
+            updatePreview(); // Load at start
 
-            // Eventos para botones de estilo
+            // Events for style buttons
             document.querySelectorAll('.style-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
+                btn.addEventListener('click', function () {
                     document.querySelectorAll('.style-btn').forEach(b => b.classList.remove('active'));
                     this.classList.add('active');
                     currentStyle = this.dataset.style;
-                    
-                    // Actualizar etiqueta
+
+                    // Update label
                     const label = this.textContent;
-                    document.getElementById('currentStyleLabel').textContent = `Estilo: ${label}`;
-                    
+                    document.getElementById('currentStyleLabel').textContent = `Style: ${label}`;
+
                     updatePreview();
                 });
             });
 
-            // Eventos para colores
+            // Events for colors
             document.querySelectorAll('.color-option').forEach(opt => {
-                opt.addEventListener('click', function() {
+                opt.addEventListener('click', function () {
                     document.querySelectorAll('.color-option').forEach(o => o.classList.remove('active'));
                     this.classList.add('active');
                     currentColor = this.dataset.color;
@@ -231,20 +292,20 @@
             });
         });
 
-        // Función principal que construye el HTML
+        // Main function that builds the HTML
         function updatePreview() {
-            // 1. Obtener valores de los inputs
+            // 1. Get input values
             const headerTxt = document.getElementById('headerText').value;
             const title = document.getElementById('pageTitle').value;
             const text = document.getElementById('pageText').value;
             const btnTxt = document.getElementById('buttonText').value;
-            
+
             const previewBox = document.getElementById('previewArea');
             let html = '';
 
-            // 2. Generar HTML según el estilo seleccionado
-            
-            // --- ESTILO 1: MODERNO ---
+            // 2. Generate HTML according to selected style
+
+            // --- STYLE 1: MODERN ---
             if (currentStyle === 'modern') {
                 html = `
                     <header style="padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
@@ -252,9 +313,9 @@
                             <i class="fas fa-shapes me-2"></i>${headerTxt}
                         </div>
                         <nav style="font-size: 0.9rem; color: #666;">
-                            <span style="margin-left: 15px; cursor: pointer;">Inicio</span>
-                            <span style="margin-left: 15px; cursor: pointer;">Servicios</span>
-                            <span style="margin-left: 15px; font-weight: bold; color: ${currentColor}; cursor: pointer;">Contacto</span>
+                            <span style="margin-left: 15px; cursor: pointer;">Home</span>
+                            <span style="margin-left: 15px; cursor: pointer;">Services</span>
+                            <span style="margin-left: 15px; font-weight: bold; color: ${currentColor}; cursor: pointer;">Contact</span>
                         </nav>
                     </header>
 
@@ -273,17 +334,17 @@
                     </main>
 
                     <footer style="padding: 20px; text-align: center; font-size: 0.85rem; color: #94a3b8; border-top: 1px solid #e2e8f0; background: white;">
-                        &copy; 2024 ${headerTxt} Inc. Todos los derechos reservados.
+                        &copy; 2025 ${headerTxt} Inc. All rights reserved.
                     </footer>
                 `;
-            } 
-            
-            // --- ESTILO 2: RETRO 90s ---
+            }
+
+            // --- STYLE 2: RETRO 90s ---
             else if (currentStyle === '90s') {
                 html = `
                     <header style="background-color: ${currentColor}; border: 4px outset #fff; padding: 15px; text-align: center;">
                         <marquee scrollamount="10" style="color: yellow; font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.5rem;">
-                            ★★★ BIENVENIDO A ${headerTxt.toUpperCase()} ★★★
+                            ★★★ WELCOME TO ${headerTxt.toUpperCase()} ★★★
                         </marquee>
                     </header>
 
@@ -297,10 +358,10 @@
                                         <p style="font-size: 1.2rem;">${text}</p>
                                         <br>
                                         <button style="background: #e0e0e0; border: 3px outset white; padding: 5px 15px; font-family: 'Courier New'; cursor: pointer; font-weight: bold;">
-                                            CLICK AQUÍ: [ ${btnTxt} ]
+                                            CLICK HERE: [ ${btnTxt} ]
                                         </button>
                                         <br><br>
-                                        <small style="color: blue;">¡En construcción!</small>
+                                        <small style="color: blue;">Under construction!</small>
                                     </td>
                                 </tr>
                             </table>
@@ -308,12 +369,12 @@
                     </main>
 
                     <footer style="background: black; color: lime; padding: 10px; text-align: center; font-family: 'Courier New';">
-                        Webmaster: admin@${headerTxt.toLowerCase()}.com | Visitas: 00234
+                        Webmaster: admin@${headerTxt.toLowerCase()}.com | Visits: 00234
                     </footer>
                 `;
-            } 
-            
-            // --- ESTILO 3: MINIMALISTA ---
+            }
+
+            // --- STYLE 3: MINIMAL ---
             else if (currentStyle === 'minimal') {
                 html = `
                     <header style="padding: 40px 40px 0; background: white;">
@@ -336,14 +397,15 @@
                     </main>
 
                     <footer style="padding: 20px 40px; background: white; color: #999; font-size: 0.8rem; text-align: left;">
-                        Diseño &copy; 2024
+                        Design &copy; 2025
                     </footer>
                 `;
             }
 
-            // 3. Insertar el HTML generado en el navegador simulado
+            // 3. Insert generated HTML into simulated browser
             previewBox.innerHTML = html;
         }
     </script>
 </body>
+
 </html>

@@ -7,409 +7,17 @@
     <title>Modern Web Design | Web Evolution</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --dark-bg: #0f172a;
-            --light-bg: #f8fafc;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            --card-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --border-radius: 16px;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            color: #333;
-            background-color: var(--light-bg);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Navegación mejorada */
-        .navbar {
-            background-color: rgba(15, 23, 42, 0.95) !important;
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 0.75rem;
-            padding-bottom: 0.75rem;
-            transition: var(--transition);
-        }
-
-        .navbar-brand {
-            font-weight: 700;
-            font-size: 1.5rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .nav-link {
-            font-weight: 500;
-            padding: 0.5rem 1rem !important;
-            border-radius: 8px;
-            margin: 0 0.15rem;
-            transition: var(--transition);
-            position: relative;
-        }
-
-        .nav-link:hover {
-            background-color: rgba(102, 126, 234, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .nav-link.active {
-            background: var(--primary-gradient);
-            color: white !important;
-        }
-
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 0;
-            height: 2px;
-            background: var(--primary-gradient);
-            transition: width 0.3s ease;
-        }
-
-        .nav-link:hover::after {
-            width: 70%;
-        }
-
-        /* Hero section moderna */
-        .hero-section {
-            background: var(--primary-gradient);
-            padding: 6rem 0 5rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero-section::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-        }
-
-        .hero-icon {
-            font-size: 5rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.15);
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-15px); }
-        }
-
-        .hero-title {
-            font-weight: 800;
-            font-size: 3.5rem;
-            margin-bottom: 1.5rem;
-            background: linear-gradient(to right, #fff, #e2e8ff);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .hero-subtitle {
-            font-size: 1.3rem;
-            opacity: 0.9;
-            max-width: 700px;
-            margin: 0 auto 2rem;
-            color: #fff; /* Asegurando color blanco para legibilidad */
-        }
-
-        /* Cards modernas */
-        .feature-card {
-            background: white;
-            border-radius: var(--border-radius);
-            padding: 2rem;
-            height: 100%;
-            box-shadow: var(--card-shadow);
-            transition: var(--transition);
-            border: 1px solid rgba(0, 0, 0, 0.05);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: var(--primary-gradient);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--card-hover-shadow);
-        }
-
-        .icon-wrapper {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            font-size: 2rem;
-            background: var(--primary-gradient);
-            color: white;
-        }
-
-        .feature-card:nth-child(2) .icon-wrapper {
-            background: var(--secondary-gradient);
-        }
-
-        .feature-card:nth-child(3) .icon-wrapper {
-            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
-        }
-
-        .feature-card:nth-child(4) .icon-wrapper {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
-        }
-
-        .feature-card:nth-child(5) .icon-wrapper {
-            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
-        }
-
-        .feature-card:nth-child(6) .icon-wrapper {
-            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
-        }
-
-        .progress {
-            height: 8px;
-            border-radius: 10px;
-            margin-top: 1rem;
-        }
-
-        .progress-bar {
-            border-radius: 10px;
-        }
-
-        /* Sección de tecnologías */
-        .tech-card {
-            background: white;
-            border-radius: var(--border-radius);
-            padding: 2rem;
-            height: 100%;
-            box-shadow: var(--card-shadow);
-            transition: var(--transition);
-            border-left: 5px solid;
-        }
-
-        .tech-card:hover {
-            transform: translateY(-5px);
-            box-shadow: var(--card-hover-shadow);
-        }
-
-        .tech-card:nth-child(1) {
-            border-left-color: #e34f26;
-        }
-
-        .tech-card:nth-child(2) {
-            border-left-color: #f7df1e;
-        }
-
-        .tech-card:nth-child(3) {
-            border-left-color: #7952b3;
-        }
-
-        .tech-card:nth-child(4) {
-            border-left-color: #61dafb;
-        }
-
-        .tech-list li {
-            padding: 0.5rem 0;
-            border-bottom: 1px solid #f0f0f0;
-        }
-
-        .tech-list li:last-child {
-            border-bottom: none;
-        }
-
-        /* Ejemplos visuales */
-        .design-example {
-            height: 100%;
-            border-radius: var(--border-radius);
-            padding: 2.5rem 2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            color: white;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            min-height: 220px;
-        }
-
-        .design-example:hover {
-            transform: scale(1.03);
-        }
-
-        .design-example::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.1);
-            z-index: 1;
-        }
-
-        .design-example > * {
-            position: relative;
-            z-index: 2;
-        }
-
-        .design-example-1 {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        .design-example-2 {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            box-shadow: 0 20px 60px rgba(245, 87, 108, 0.3);
-        }
-
-        .design-example-3 {
-            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-        }
-
-        /* Alert moderna */
-        .modern-alert {
-            background: white;
-            border-radius: var(--border-radius);
-            padding: 2rem;
-            border-left: 5px solid #10b981;
-            box-shadow: var(--card-shadow);
-            margin-top: 3rem;
-        }
-
-        /* Footer mejorado */
-        .footer {
-            background-color: var(--dark-bg);
-            color: #cbd5e1;
-            padding: 3rem 0 1.5rem;
-            margin-top: 5rem;
-        }
-
-        .footer-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-        }
-
-        .footer-logo {
-            font-weight: 700;
-            font-size: 1.5rem;
-            background: var(--primary-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .social-icon:hover {
-            background: var(--primary-gradient);
-            transform: translateY(-3px);
-        }
-
-        .footer-bottom {
-            text-align: center;
-            padding-top: 1.5rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-            color: #94a3b8;
-        }
-
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .hero-subtitle {
-                font-size: 1.1rem;
-            }
-            
-            .feature-card, .tech-card, .design-example {
-                margin-bottom: 1.5rem;
-            }
-            
-            .footer-content {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-            }
-        }
-
-        /* Animaciones para elementos al hacer scroll */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 
 <body>
+    <!-- NAVIGATION -->
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
         <div class="container">
-            <a class="navbar-brand" href="../index.html">
+            <a class="navbar-brand fw-bold" href="../index.html">
                 <i class="fas fa-code me-2"></i>Web Evolution
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -433,8 +41,13 @@
                         </a>
                     </li>
                     <li class="nav-item">
+                        <a class="nav-link" href="comparaciones.html">
+                            <i class="fas fa-balance-scale me-1"></i>Comparisons
+                        </a>
+                    </li>
+                    <li class="nav-item">
                         <a class="nav-link" href="acerca.html">
-                            <i class="fas fa-info-circle me-1"></i>About
+                            <i class="fas fa-info-circle me-1"></i>About Us
                         </a>
                     </li>
                     <li class="nav-item">
@@ -447,33 +60,29 @@
         </div>
     </nav>
 
+    <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="container text-center py-5">
             <div class="hero-icon mx-auto">
                 <i class="fas fa-rocket"></i>
             </div>
             <h1 class="hero-title">Websites That Look Great</h1>
-            <p class="hero-subtitle">We make websites that look perfect on phones and computers. They are fast, easy to use, and help you get more clients.</p>
-            <div class="mt-4">
-                <a href="#caracteristicas" class="btn btn-light btn-lg px-4 py-3 rounded-pill fw-bold me-3">
-                    <i class="fas fa-arrow-down me-2"></i>See Benefits
-                </a>
-                <a href="#tecnologias" class="btn btn-outline-light btn-lg px-4 py-3 rounded-pill fw-bold">
-                    <i class="fas fa-code me-2"></i>Our Tools
-                </a>
-            </div>
+            <p class="hero-subtitle">We make websites that look perfect on phones and computers. They are fast, easy to
+                use, and help you get more clients.</p>
         </div>
     </section>
 
+    <!-- FEATURES SECTION -->
     <section id="caracteristicas" class="py-5">
         <div class="container">
             <div class="row mb-5 fade-in">
                 <div class="col-lg-8 mx-auto text-center">
                     <h2 class="fw-bold display-5 mb-3">What makes a modern website special?</h2>
-                    <p class="text-muted fs-5">Today, a website must be easy to use, look good everywhere, and work fast.</p>
+                    <p class="text-muted fs-5">Today, a website must be easy to use, look good everywhere, and work
+                        fast.</p>
                 </div>
             </div>
-            
+
             <div class="row g-4">
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
@@ -481,14 +90,15 @@
                             <i class="fas fa-mobile-alt"></i>
                         </div>
                         <h5 class="fw-bold">Good on any screen</h5>
-                        <p class="text-muted mb-3">Your page adjusts automatically. It looks perfect on phones, tablets, and computers.</p>
+                        <p class="text-muted mb-3">Your page adjusts automatically. It looks perfect on phones, tablets,
+                            and computers.</p>
                         <div class="progress">
                             <div class="progress-bar" style="width: 100%; background: var(--primary-gradient);"></div>
                         </div>
                         <small class="text-muted d-block mt-2">Works on all devices</small>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
                         <div class="icon-wrapper">
@@ -502,49 +112,58 @@
                         <small class="text-muted d-block mt-2">Fast speed guaranteed</small>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
                         <div class="icon-wrapper">
                             <i class="fas fa-paint-brush"></i>
                         </div>
                         <h5 class="fw-bold">Nice Design</h5>
-                        <p class="text-muted mb-3">We use modern colors and text. The page looks professional and is easy to read.</p>
+                        <p class="text-muted mb-3">We use modern colors and text. The page looks professional and is
+                            easy to read.</p>
                         <div class="progress">
-                            <div class="progress-bar" style="width: 98%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                            <div class="progress-bar"
+                                style="width: 98%; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            </div>
                         </div>
                         <small class="text-muted d-block mt-2">Visual attraction</small>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
                         <div class="icon-wrapper">
                             <i class="fas fa-mouse-pointer"></i>
                         </div>
                         <h5 class="fw-bold">Active Page</h5>
-                        <p class="text-muted mb-3">It is not just static text. Buttons react and things move. It is fun to use.</p>
+                        <p class="text-muted mb-3">It is not just static text. Buttons react and things move. It is fun
+                            to use.</p>
                         <div class="progress">
-                            <div class="progress-bar" style="width: 92%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                            <div class="progress-bar"
+                                style="width: 92%; background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                            </div>
                         </div>
                         <small class="text-muted d-block mt-2">Dynamic experience</small>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
                         <div class="icon-wrapper">
                             <i class="fas fa-universal-access"></i>
                         </div>
                         <h5 class="fw-bold">Easy for Everyone</h5>
-                        <p class="text-muted mb-3">We design for everyone. Any person can use the page without problems.</p>
+                        <p class="text-muted mb-3">We design for everyone. Any person can use the page without problems.
+                        </p>
                         <div class="progress">
-                            <div class="progress-bar" style="width: 90%; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                            <div class="progress-bar"
+                                style="width: 90%; background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
+                            </div>
                         </div>
                         <small class="text-muted d-block mt-2">Easy to use</small>
                     </div>
                 </div>
-                
+
                 <div class="col-md-6 col-lg-4">
                     <div class="feature-card fade-in">
                         <div class="icon-wrapper">
@@ -553,7 +172,9 @@
                         <h5 class="fw-bold">Total Security</h5>
                         <p class="text-muted mb-3">Your data is safe. We use "digital locks" to protect everything.</p>
                         <div class="progress">
-                            <div class="progress-bar" style="width: 100%; background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);"></div>
+                            <div class="progress-bar"
+                                style="width: 100%; background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);">
+                            </div>
                         </div>
                         <small class="text-muted d-block mt-2">Data protection</small>
                     </div>
@@ -562,29 +183,27 @@
         </div>
     </section>
 
+    <!-- HOW DOES IT WORK SECTION -->
     <section id="fundamentos-web" class="py-5 bg-light">
         <div class="container">
-            
             <div class="row mb-5 fade-in">
                 <div class="col-lg-8 mx-auto text-center">
                     <h2 class="fw-bold display-5 mb-3">How does a website work?</h2>
-                    <p class="text-muted fs-5">
-                        You don't need to be an expert. A website uses three things working together:
-                    </p>
+                    <p class="text-muted fs-5">You don't need to be an expert. A website uses three things working
+                        together:</p>
                 </div>
             </div>
-            
+
             <div class="row g-4 text-center">
-                
                 <div class="col-lg-4">
                     <div class="tech-card fade-in h-100 p-4 bg-white rounded shadow-sm border-0">
                         <div class="mb-3">
                             <i class="fab fa-html5 text-danger display-3"></i>
                         </div>
                         <h4 class="fw-bold mb-3">HTML: The Structure</h4>
-                        <p class="text-muted">
-                            Think of HTML as the <strong>skeleton</strong> of the page. It organizes the information: where a title goes, where an image goes, or where the text goes, but without design yet.
-                        </p>
+                        <p class="text-muted">Think of HTML as the <strong>skeleton</strong> of the page. It organizes
+                            the information: where a title goes, where an image goes, or where the text goes, but
+                            without design yet.</p>
                     </div>
                 </div>
 
@@ -594,37 +213,37 @@
                             <i class="fab fa-css3-alt text-primary display-3"></i>
                         </div>
                         <h4 class="fw-bold mb-3">CSS: The Style</h4>
-                        <p class="text-muted">
-                            CSS is like the <strong>clothes and paint</strong> of the house. It dresses the HTML skeleton. It gives colors and makes the page look beautiful.
-                        </p>
+                        <p class="text-muted">CSS is like the <strong>clothes and paint</strong> of the house. It
+                            dresses the HTML skeleton. It gives colors and makes the page look beautiful.</p>
                     </div>
                 </div>
-                
+
                 <div class="col-lg-4">
                     <div class="tech-card fade-in h-100 p-4 bg-white rounded shadow-sm border-0">
                         <div class="mb-3">
                             <i class="fab fa-js text-warning display-3"></i>
                         </div>
                         <h4 class="fw-bold mb-3">JavaScript: The Magic</h4>
-                        <p class="text-muted">
-                            It is like the <strong>brain and muscles</strong>. JavaScript makes the page interactive. It makes buttons work, animations move, and things happen when you click.
+                        <p class="text-muted">It is like the <strong>brain and muscles</strong>. JavaScript makes the
+                            page interactive. It makes buttons work, animations move, and things happen when you click.
                         </p>
                     </div>
                 </div>
-
             </div>
         </div>
     </section>
 
+    <!-- DESIGN DETAILS SECTION -->
     <section class="py-5">
         <div class="container">
             <div class="row mb-5 fade-in">
                 <div class="col-lg-8 mx-auto text-center">
                     <h2 class="fw-bold display-5 mb-3">Details you will love</h2>
-                    <p class="text-muted fs-5">We make the page work, but also look beautiful and professional with these special touches.</p>
+                    <p class="text-muted fs-5">We make the page work, but also look beautiful and professional with
+                        these special touches.</p>
                 </div>
             </div>
-            
+
             <div class="row g-4">
                 <div class="col-md-4">
                     <div class="design-example design-example-1 fade-in">
@@ -636,7 +255,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-md-4">
                     <div class="design-example design-example-2 fade-in">
                         <h5 class="fw-bold">3D Effect</h5>
@@ -647,7 +266,7 @@
                         </div>
                     </div>
                 </div>
-                
+
                 <div class="col-md-4">
                     <div class="design-example design-example-3 fade-in">
                         <h5 class="fw-bold">Smooth Movement</h5>
@@ -659,93 +278,20 @@
                     </div>
                 </div>
             </div>
-            
         </div>
     </section>
 
+    <!-- FOOTER -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <i class="fas fa-code me-2"></i>Web Evolution
-                </div>
-                <div class="social-icons">
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-twitter"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="#" class="social-icon">
-                        <i class="fab fa-codepen"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="mb-0">&copy; 2024 Web Design Evolution. All rights reserved.</p>
-                <p class="mt-2 mb-0">Explore the past, present, and future of web design.</p>
-            </div>
+        <div class="container text-center">
+            <p class="mb-2 text-light" style="opacity: 0.8;">
+                &copy; 2025 All rights reserved.
+            </p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        // Animación al hacer scroll
-        document.addEventListener('DOMContentLoaded', function() {
-            const fadeElements = document.querySelectorAll('.fade-in');
-            
-            const fadeObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '0px 0px -50px 0px'
-            });
-            
-            fadeElements.forEach(element => {
-                fadeObserver.observe(element);
-            });
-            
-            // Efecto de scroll suave para enlaces internos
-            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                anchor.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    
-                    const targetId = this.getAttribute('href');
-                    if(targetId === '#') return;
-                    
-                    const targetElement = document.querySelector(targetId);
-                    if(targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 80,
-                            behavior: 'smooth'
-                        });
-                    }
-                });
-            });
-            
-            // Cambiar navbar al hacer scroll
-            window.addEventListener('scroll', function() {
-                const navbar = document.querySelector('.navbar');
-                if (window.scrollY > 100) {
-                    navbar.style.paddingTop = '0.5rem';
-                    navbar.style.paddingBottom = '0.5rem';
-                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-                } else {
-                    navbar.style.paddingTop = '0.75rem';
-                    navbar.style.paddingBottom = '0.75rem';
-                    navbar.style.boxShadow = 'none';
-                }
-            });
-        });
-    </script>
+    <script src="../assets/js/main.js"></script>
 </body>
 
 </html>

@@ -7,109 +7,175 @@
     <title>Past vs Present | Web Evolution</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
     <style>
-        /* --- BASE STYLES (Copied from your code) --- */
-        :root {
-            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            --dark-bg: #0f172a;
-            --light-bg: #f8fafc;
-            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            --card-hover-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --border-radius: 16px;
+        /* Extra styles specific for comparison page */
+        .comparison-hero {
+            background: var(--dark-color);
+            padding: 7rem 0 4rem;
+            position: relative;
+            color: white;
+            text-align: center;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; color: #333; background-color: var(--light-bg); line-height: 1.6; overflow-x: hidden; }
-
-        /* Navbar */
-        .navbar { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); padding: 0.75rem 0; transition: var(--transition); }
-        .navbar-brand { font-weight: 700; font-size: 1.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .nav-link { font-weight: 500; padding: 0.5rem 1rem !important; border-radius: 8px; margin: 0 0.15rem; transition: var(--transition); position: relative; color: rgba(255,255,255,0.7) !important; }
-        .nav-link:hover { background-color: rgba(102, 126, 234, 0.1); transform: translateY(-2px); color: white !important; }
-        .nav-link.active { background: var(--primary-gradient); color: white !important; }
-
-        /* Footer */
-        .footer { background-color: var(--dark-bg); color: #cbd5e1; padding: 3rem 0 1.5rem; margin-top: 5rem; }
-        .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
-        .footer-logo { font-weight: 700; font-size: 1.5rem; background: var(--primary-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .social-icons { display: flex; gap: 1rem; }
-        .social-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; transition: var(--transition); }
-        .social-icon:hover { background: var(--primary-gradient); transform: translateY(-3px); }
-        .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.9rem; color: #94a3b8; }
-
-        /* --- EXTRA STYLES FOR COMPARISON (Adapted to modern design) --- */
-        .comparison-hero { background: var(--dark-bg); padding: 5rem 0; position: relative; color: white; text-align: center; }
-        
         .compare-card {
-            background: white; border-radius: var(--border-radius); padding: 2.5rem 2rem;
-            box-shadow: var(--card-shadow); transition: var(--transition); height: 100%; border: 1px solid rgba(0,0,0,0.05); position: relative;
-        }
-        .compare-card:hover { transform: translateY(-5px); box-shadow: var(--card-hover-shadow); }
-        
-        /* Color differentiators */
-        .compare-card.old { border-top: 5px solid #ef4444; }
-        .compare-card.new { border-top: 5px solid #10b981; }
-        
-        .badge-year { font-size: 0.8rem; text-transform: uppercase; font-weight: 700; padding: 0.5rem 1rem; border-radius: 50px; margin-bottom: 1rem; display: inline-block; }
-        .bg-old { background-color: #fef2f2; color: #ef4444; }
-        .bg-new { background-color: #ecfdf5; color: #10b981; }
-        
-        .icon-compare { font-size: 2.5rem; margin-bottom: 1rem; }
-        
-        .vs-badge {
-            width: 60px; height: 60px; background: white; color: #764ba2; font-weight: 800; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-            box-shadow: 0 0 20px rgba(118, 75, 162, 0.5); margin: 0 auto; z-index: 2; position: relative;
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
         }
 
-        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .compare-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Color differentiators */
+        .compare-card.old {
+            border-top: 5px solid #ef4444;
+        }
+
+        .compare-card.new {
+            border-top: 5px solid #10b981;
+        }
+
+        .badge-year {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .bg-old {
+            background-color: #fef2f2;
+            color: #ef4444;
+        }
+
+        .bg-new {
+            background-color: #ecfdf5;
+            color: #10b981;
+        }
+
+        .icon-compare {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vs-badge {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #764ba2;
+            font-weight: 800;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 0 20px rgba(118, 75, 162, 0.5);
+            margin: 0 auto;
+            z-index: 2;
+            position: relative;
+        }
 
         @media (min-width: 768px) {
-            .comparison-row::before { content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 2px; background: #e2e8f0; z-index: 0; transform: translateY(-50%); }
+            .comparison-row {
+                position: relative;
+            }
+
+            .comparison-row::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: #e2e8f0;
+                z-index: 0;
+                transform: translateY(-50%);
+            }
         }
     </style>
 </head>
 
 <body>
-
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow">
+    <!-- NAVIGATION WITH COMBINED STYLE -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
         <div class="container">
-            <a class="navbar-brand" href="../index.html"><i class="fas fa-code me-2"></i>Web Evolution</a>
+            <a class="navbar-brand fw-bold" href="../index.html">
+                <i class="fas fa-code me-2"></i>Web Evolution
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-home me-1"></i>Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="paginas-antiguas.html"><i class="fas fa-clock-rotate-left me-1"></i>Old Pages</a></li>
-                    <li class="nav-item"><a class="nav-link" href="paginas-modernas.html"><i class="fas fa-rocket me-1"></i>Modern Pages</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="#"><i class="fas fa-balance-scale me-1"></i>Comparison</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="../index.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="paginas-antiguas.html">
+                            <i class="fas fa-clock-rotate-left me-1"></i>Old Pages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="paginas-modernas.html">
+                            <i class="fas fa-rocket me-1"></i>Modern Pages
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="comparaciones.html">
+                            <i class="fas fa-balance-scale me-1"></i>Comparisons
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="acerca.html">
+                            <i class="fas fa-info-circle me-1"></i>About Us
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="disena.html">
+                            <i class="fas fa-palette me-1"></i>Design Your Web
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <section class="comparison-hero">
-        <div class="container fade-in">
-            <h1 class="display-4 fw-bold mb-3">The Great Evolution</h1>
-            <p class="lead text-white-50">See how web design changed from the 90s to today.</p>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container text-center py-5">
+            <h1 class="hero-title">The Great Evolution</h1>
+            <p class="hero-subtitle">See how web design changed from the 90s to today.</p>
         </div>
     </section>
 
+    <!-- COMPARISONS SECTION -->
     <section class="py-5">
         <div class="container">
 
+            <!-- Comparison 1: Tables vs Flexbox/Grid -->
             <div class="row align-items-center mb-5 comparison-row fade-in">
                 <div class="col-md-5">
                     <div class="compare-card old text-center">
                         <span class="badge-year bg-old">90s Style</span>
                         <div class="icon-compare text-danger"><i class="fas fa-table"></i></div>
                         <h3 class="fw-bold">HTML Tables</h3>
-                        <p class="text-muted">Developers used complex tables to organize content. It was rigid and hard to read. It broke on small screens.</p>
+                        <p class="text-muted">Developers used complex tables to organize content. It was rigid and hard
+                            to read. It broke on small screens.</p>
                     </div>
                 </div>
                 <div class="col-md-2 text-center my-3 my-md-0">
@@ -120,18 +186,21 @@
                         <span class="badge-year bg-new">Modern Style</span>
                         <div class="icon-compare text-success"><i class="fas fa-layer-group"></i></div>
                         <h3 class="fw-bold">Flexbox and Grid</h3>
-                        <p class="text-muted">We use CSS Flexbox and Grid. Elements "float" and fit naturally. It is flexible and works on any device.</p>
+                        <p class="text-muted">We use CSS Flexbox and Grid. Elements "float" and fit naturally. It is
+                            flexible and works on any device.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Comparison 2: Desktop Only vs Responsive -->
             <div class="row align-items-center mb-5 comparison-row fade-in">
                 <div class="col-md-5">
                     <div class="compare-card old text-center">
                         <span class="badge-year bg-old">90s Style</span>
                         <div class="icon-compare text-danger"><i class="fas fa-desktop"></i></div>
                         <h3 class="fw-bold">Desktop Only</h3>
-                        <p class="text-muted">Websites were made for big screens. If you opened it on a phone, it was impossible to use.</p>
+                        <p class="text-muted">Websites were made for big screens. If you opened it on a phone, it was
+                            impossible to use.</p>
                     </div>
                 </div>
                 <div class="col-md-2 text-center my-3 my-md-0">
@@ -142,18 +211,21 @@
                         <span class="badge-year bg-new">Modern Style</span>
                         <div class="icon-compare text-success"><i class="fas fa-mobile-alt"></i></div>
                         <h3 class="fw-bold">Responsive Design</h3>
-                        <p class="text-muted">"Mobile First". We design for phones first, then tablets and desktops. Content fits like water.</p>
+                        <p class="text-muted">"Mobile First". We design for phones first, then tablets and desktops.
+                            Content fits like water.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Comparison 3: Chaotic vs Clean -->
             <div class="row align-items-center mb-5 comparison-row fade-in">
                 <div class="col-md-5">
                     <div class="compare-card old text-center">
                         <span class="badge-year bg-old">90s Style</span>
                         <div class="icon-compare text-danger"><i class="fas fa-eye-slash"></i></div>
                         <h3 class="fw-bold">Chaotic Visuals</h3>
-                        <p class="text-muted">Neon colors on black backgrounds, pixelated GIFs, moving text, and blinking "Under Construction" signs.</p>
+                        <p class="text-muted">Neon colors on black backgrounds, pixelated GIFs, moving text, and
+                            blinking "Under Construction" signs.</p>
                     </div>
                 </div>
                 <div class="col-md-2 text-center my-3 my-md-0">
@@ -164,18 +236,21 @@
                         <span class="badge-year bg-new">Modern Style</span>
                         <div class="icon-compare text-success"><i class="fas fa-palette"></i></div>
                         <h3 class="fw-bold">Clean and Minimalist</h3>
-                        <p class="text-muted">We use "White Space" (air), consistent colors, high-quality images, and soft shadows.</p>
+                        <p class="text-muted">We use "White Space" (air), consistent colors, high-quality images, and
+                            soft shadows.</p>
                     </div>
                 </div>
             </div>
 
+            <!-- Comparison 4: Basic Fonts vs Web Fonts -->
             <div class="row align-items-center comparison-row fade-in">
                 <div class="col-md-5">
                     <div class="compare-card old text-center">
                         <span class="badge-year bg-old">90s Style</span>
                         <div class="icon-compare text-danger"><i class="fas fa-font"></i></div>
                         <h3 class="fw-bold">Basic Fonts</h3>
-                        <p class="text-muted">We only had basic system fonts like Times New Roman or Arial. It was very boring.</p>
+                        <p class="text-muted">We only had basic system fonts like Times New Roman or Arial. It was very
+                            boring.</p>
                     </div>
                 </div>
                 <div class="col-md-2 text-center my-3 my-md-0">
@@ -186,56 +261,66 @@
                         <span class="badge-year bg-new">Modern Style</span>
                         <div class="icon-compare text-success"><i class="fab fa-google"></i></div>
                         <h3 class="fw-bold">Web Fonts</h3>
-                        <p class="text-muted">We use services like Google Fonts. We load beautiful fonts that match the brand style.</p>
+                        <p class="text-muted">We use services like Google Fonts. We load beautiful fonts that match the
+                            brand style.</p>
                     </div>
                 </div>
             </div>
 
         </div>
     </section>
+    <section class="py-5">
+        <div class="container text-center">
+            <h2 class="fw-bold mb-4">Website Examples</h2>
+            <p class="mb-5 text-muted" style="max-width: 600px; margin: 0 auto;">
+                Here you can see one old website example and one modern website example.
+            </p>
 
+            <div class="row g-4 justify-content-center">
+
+                <!-- OLD WEBSITE -->
+                <div class="col-md-5">
+                    <div class="compare-card old text-center">
+                        <span class="badge-year bg-old">Old Style</span>
+                        <div class="icon-compare text-danger"><i class="fas fa-history"></i></div>
+                        <h3 class="fw-bold">Old Website</h3>
+                        <p class="text-muted">This page shows old web designs from the past.</p>
+                        <a href="https://www.webdesignmuseum.org/gallery" target="_blank"
+                            class="btn btn-danger mt-3 px-4">
+                            Visit Old Page
+                        </a>
+                    </div>
+                </div>
+
+                <!-- MODERN WEBSITE -->
+                <div class="col-md-5">
+                    <div class="compare-card new text-center">
+                        <span class="badge-year bg-new">Modern Style</span>
+                        <div class="icon-compare text-success"><i class="fas fa-bolt"></i></div>
+                        <h3 class="fw-bold">Modern Website</h3>
+                        <p class="text-muted">This page shows a clean and modern web design.</p>
+                        <a href="https://essentia.framer.media/?utm_source=framer" target="_blank"
+                            class="btn btn-success mt-3 px-4">
+                            Visit Modern Page
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">
-                    <i class="fas fa-code me-2"></i>Web Evolution
-                </div>
-                <div class="social-icons">
-                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-github"></i></a>
-                    <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p class="mb-0">&copy; 2024 Web Design Evolution. Created to learn.</p>
-            </div>
+        <div class="container text-center">
+            <p class="mb-2 text-light" style="opacity: 0.8;">
+                &copy; 2025 All rights reserved.
+            </p>
         </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) entry.target.classList.add('visible');
-                });
-            }, { threshold: 0.1 });
-            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-            
-            // Navbar scroll effect
-            window.addEventListener('scroll', function() {
-                const navbar = document.querySelector('.navbar');
-                if (window.scrollY > 100) {
-                    navbar.style.paddingTop = '0.5rem';
-                    navbar.style.paddingBottom = '0.5rem';
-                    navbar.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-                } else {
-                    navbar.style.paddingTop = '0.75rem';
-                    navbar.style.paddingBottom = '0.75rem';
-                    navbar.style.boxShadow = 'none';
-                }
-            });
-        });
-    </script>
+    <script src="../assets/js/main.js"></script>
 </body>
+
 </html>
